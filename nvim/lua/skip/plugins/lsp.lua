@@ -121,10 +121,16 @@ return {
               propertyDeclarationTypes = { enabled = true },
               variableTypes = { enabled = false },
             },
-            format = { enable = false },
+            format = {
+              enable = false,
+              insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces = false,
+            },
           },
           javascript = {
-            format = { enable = false },
+            format = {
+              enable = false,
+              insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces = false,
+            },
           },
         },
       })
@@ -528,6 +534,7 @@ return {
     'nvimtools/none-ls.nvim',
     event = 'VeryLazy',
     cond = not HEADLESS,
+    -- enabled = false,
     dependencies = {
       'nvimtools/none-ls-extras.nvim',
     },
@@ -537,7 +544,6 @@ return {
       local nls_utils = require 'null-ls.utils'
 
       nls.setup {
-        debug = true,
         sources = {
           -- nls.builtins.diagnostics.stylelint,
           require('none-ls.diagnostics.eslint_d').with({
