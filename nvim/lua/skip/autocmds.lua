@@ -9,10 +9,13 @@ local function link(cmd)
   return 'highlight! link ' .. cmd
 end
 
--- https://github.com/lttb/gh-actions-language-server
 vim.filetype.add({
   pattern = {
+    -- https://github.com/lttb/gh-actions-language-server
     ['.*/%.github[%w/]+workflows[%w/]+.*%.ya?ml'] = 'yaml.github',
+  },
+  extension = {
+    podspec = 'ruby',
   },
 })
 
