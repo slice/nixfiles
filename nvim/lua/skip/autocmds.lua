@@ -58,12 +58,38 @@ local tweaks = {
       vim.api.nvim_set_hl(0, '@property.yaml', { fg = 'fg', nocombine = true })
     end,
   },
+
   apparition = { -- luna is cool
+
+    -- make tree-sitter capture groups less weird {{{
+    link '@type.builtin Type',
+    link '@keyword.import PreProc',
+    -- }}}
+    -- make tree-sitter capture groups match sorcerer more faithfully {{{
+
+    -- https://github.com/slice/vim-apparition/blob/bc7a7b31c155c32d62cfe58efe336854a8a4d1c2/colors/apparition.vim#L118
+    link '@tag Statement',
+    link '@tag.attribute Type',
+    -- }}}
+    -- fixes geared towards typescript {{{
+    link '@tag.tsx Function',
+    link '@tag.delimiter.tsx Normal',
+    link '@tag.attribute.tsx Identifier',
+
+    -- affects `null` and `undefined`, both in type position and value
+    -- position. ideally it would be `Type` in a type position and `Keyword` in
+    -- a value position, but the t-s grammar doesn't seem to differentiate.
+    --
+    -- NOTE: technically, in JS, `null` is a keyword, while `undefined` is a
+    -- global property. lol
+    link '@constant.builtin.typescript Keyword',
+    link '@constant.builtin.tsx Keyword',
+
+    -- fix the question mark in optional property types (`prop?: Value`)
+    link '@punctuation.special.typescript Operator',
+    link '@punctuation.special.tsx Operator',
+    -- }}}
     -- "actual customizations" {{{
-    hi 'Comment guifg=#966629',
-
-    hi '@tag.delimiter guifg=#526e12',
-
     -- hi 'NonText guifg=#555555',
     -- hi 'Operator guifg=fg',
     link 'Directory PreProc',
@@ -88,8 +114,10 @@ local tweaks = {
     hi 'TabLineFill guifg=#909d9d guibg=#404c4c gui=NONE',
     hi 'TabLineSel guibg=#8b0e0d gui=bold guifg=#ffc8c3',
 
-    hi 'CursorLine guibg=#4e1012',
-    hi 'CursorLineNr guibg=#842024 gui=bold guifg=#ffc8c3',
+    -- hi 'CursorLine guibg=#4e1012',
+    hi 'CursorLine guibg=#000000', -- like what `sorcerer.vim` has
+    hi 'CursorLineNr gui=underline,bold guifg=Yellow', -- like what `sorcerer.vim` has, but also bolded
+    -- hi 'CursorLineNr guibg=#842024 gui=bold guifg=#ffc8c3',
 
     hi 'LineNr gui=italic',
     hi 'LineNrBelow guifg=#5e6c59 guibg=#000000',
@@ -144,7 +172,15 @@ local tweaks = {
     hi 'MiniDiffSignChange guifg=#4f94cd guibg=#000000',
     hi 'MiniDiffSignDelete guifg=#aa4450 guibg=#000000',
     -- }}}
+    -- mini.pick {{{
+    link 'MiniPickMatchCurrent TelescopeSelection',
+    -- fuse `TelescopePromptNormal` and `CursorLine`
+    hi 'MiniPickPrompt guifg=#fff127 guibg=#4e1012 gui=bold',
+    link 'MiniPickMatchRanges Search',
+    link 'MiniPickPromptPrefix TelescopePromptPrefix',
+    -- }}}
   },
+  -- (all other themes) {{{
   bubblegum2 = {
     link 'MatchParen LineNr',
     link 'TelescopeMatching IncSearch',
@@ -268,6 +304,7 @@ local tweaks = {
     link 'diffRemoved DiffDelete',
     link 'diffAdded DiffAdd',
   },
+  -- }}}
 }
 
 do
