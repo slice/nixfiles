@@ -1,6 +1,6 @@
 local utils = require 'skip.utils'
 
-local prettier = { 'oxfmt', 'prettierd', 'prettier' }
+local prettier = { 'oxfmt', 'keep-sorted' }
 
 return {
   {
@@ -39,7 +39,7 @@ return {
       default_format_opts = {
         lsp_format = 'fallback',
         timeout_ms = 500,
-        stop_after_first = true,
+        stop_after_first = false,
       },
     },
     keys = {
