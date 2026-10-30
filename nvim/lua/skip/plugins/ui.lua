@@ -61,6 +61,7 @@ return {
   -- overrides vim.ui
   {
     'stevearc/dressing.nvim',
+    enabled = false,
     event = 'VeryLazy',
     cond = not HEADLESS,
     opts = {
@@ -78,7 +79,6 @@ return {
       { '<Leader>ll', group = 'third layer' },
       { '<Leader>t', group = 'terminals' },
       { '<Leader>v', group = 'config' },
-      { '<Leader>m', group = 'minimap' },
 
       {
         '<Leader>?',

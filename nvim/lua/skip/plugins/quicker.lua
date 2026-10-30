@@ -8,6 +8,7 @@ return {
         function()
           require 'quicker'.toggle()
         end,
+        desc = 'quicker',
       },
     },
     ---@module "quicker"

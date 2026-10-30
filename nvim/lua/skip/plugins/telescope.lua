@@ -29,15 +29,16 @@ return {
       require('telescope').load_extension('smart_open')
     end,
   },
-  {
-    'nvim-telescope/telescope-fzf-native.nvim',
-    cond = not HEADLESS,
-    build = 'make',
-  },
+  -- {
+  --   'nvim-telescope/telescope-fzf-native.nvim',
+  --   cond = not HEADLESS,
+  --   build = 'make',
+  -- },
 
   -- extensible multifuzzy finder over pretty much anything
   {
     'nvim-telescope/telescope.nvim',
+    enabled = false,
     cond = not HEADLESS,
     dependencies = { 'nvim-lua/plenary.nvim' },
     cmd = 'Telescope',
@@ -170,9 +171,9 @@ return {
         return layout
       end
 
-      for _, ext in ipairs({ 'fzf' }) do
-        telescope.load_extension(ext)
-      end
+      -- for _, ext in ipairs({ 'fzf' }) do
+      --   telescope.load_extension(ext)
+      -- end
 
       telescope.setup({
         defaults = {
@@ -182,6 +183,7 @@ return {
           selection_caret = ' ',
           layout_config = { width = 0.7 },
           layout_strategy = 'compact',
+          --[[
           path_display = function(opts, path)
             local cwd = vim.fn.getcwd()
             local relpath = vim.fs.relpath(cwd, path)
@@ -210,7 +212,7 @@ return {
                   { { 0, #base + 1 }, 'Comment' },
                 }
             end
-          end,
+          end,--]]
           border = false,
           -- borderchars = {
           --   '─',
@@ -256,7 +258,7 @@ return {
             -- filesize_limit = 10,
             -- highlight_limit = 10,
             treesitter = {
-              enable = true,
+              enable = false,
               -- swift is too slow :/
               disable = { 'swift' },
             },
@@ -302,27 +304,27 @@ return {
           trampoline = {
             workspace_roots = { '~/src/prj', '~/src/lib', '~/work' },
           },
-          fzf = {
-            fuzzy = true,
-            override_generic_sorter = true,
-            override_file_sorter = true,
-            case_mode = 'smart_case',
-          },
-          smart_open = {
-            show_scores = true,
-            match_algorithm = 'fzf',
-            mappings = {
-              i = {
-                -- telescope buffers are prompt buffers, which treat CTRL-W as
-                -- if you were in normal mode. remap to actually delete the
-                -- last word (idk why this isn't needed with other pickers)
-                -- https://github.com/danielfalk/smart-open.nvim/issues/71
-                ['<C-w>'] = function()
-                  vim.api.nvim_input('<c-s-w>')
-                end,
-              },
-            },
-          },
+          -- fzf = {
+          --   fuzzy = true,
+          --   override_generic_sorter = true,
+          --   override_file_sorter = true,
+          --   case_mode = 'smart_case',
+          -- },
+          -- smart_open = {
+          --   show_scores = true,
+          --   match_algorithm = 'fzf',
+          --   mappings = {
+          --     i = {
+          --       -- telescope buffers are prompt buffers, which treat CTRL-W as
+          --       -- if you were in normal mode. remap to actually delete the
+          --       -- last word (idk why this isn't needed with other pickers)
+          --       -- https://github.com/danielfalk/smart-open.nvim/issues/71
+          --       ['<C-w>'] = function()
+          --         vim.api.nvim_input('<c-s-w>')
+          --       end,
+          --     },
+          --   },
+          -- },
         },
       })
 
@@ -362,7 +364,7 @@ return {
 
   {
     'prochri/telescope-all-recent.nvim',
-    enabled = true,
+    enabled = false,
     cond = not HEADLESS,
     event = 'VeryLazy',
     dependencies = {
@@ -386,7 +388,7 @@ return {
 
   {
     'nvim-telescope/telescope-fzf-native.nvim',
-    -- lazy = true,
+    enabled = false,
     cond = not HEADLESS,
     build = 'make',
   },
