@@ -58,5 +58,4 @@ if not HEADLESS then
   vim.cmd.colorscheme 'apparition'
   require('skip.tabs')
   require('skip.assimilate').create_autocmd()
-  require('skip.peeking').setup()
 end
