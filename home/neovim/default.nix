@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  lib,
   ...
 }:
 
@@ -40,5 +41,12 @@ in
       }) mirrored
     );
 
-  home.packages = [ pkgs.neovim-remote ];
+  home.packages = [
+    pkgs.neovim-remote
+
+    # tree-sitter grammar compilation
+    pkgs.tree-sitter
+  ]
+  # (on macOS, we presume that the command-line tools are installed)
+  ++ (lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.stdenv.cc);
 }
