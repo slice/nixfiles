@@ -2,13 +2,11 @@
   config,
   lib,
   pkgs,
-  specialArgs,
+  server,
   ...
 }:
 
 let
-  server = specialArgs.server;
-
   textEditor = "nvim"; # pretty good if you ask me
   editorPkg = pkgs.writeShellScriptBin "editor" ''
     if [ -n "$NVIM_LOG_FILE" ]; then
