@@ -119,26 +119,13 @@ let
   };
 in
 {
-  lib.skip.ergonomic =
-    path:
-    if (specialArgs.ergonomic or false) then
-      let
-        # since we're in a flake, paths will always point inside of the Nix store
-        # regardless of whether we interpolate them or not, so just toString it
-        # and extract out the path
-        matches = (builtins.match "/nix/store/[a-zA-Z0-9_-]+/(.+)" (builtins.toString path));
-        trimmedPath = builtins.head matches;
-        reconstructedPath = "${specialArgs.ergonomicRepoPath}/${trimmedPath}";
-      in
-      config.lib.file.mkOutOfStoreSymlink reconstructedPath
-    else
-      path;
 
   imports = [
     ./neovim
     ./fish.nix
     ./git.nix
     ./linux
+    ./ergonomic.nix
   ];
 
   # has to be here because of recursion :(
