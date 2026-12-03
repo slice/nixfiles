@@ -117,23 +117,13 @@ in
 {
 
   imports = [
-    ./neovim
+    ./ergonomic.nix
     ./fish.nix
     ./git.nix
     ./linux
-    ./ergonomic.nix
+    ./neovim
   ];
 
-  # has to be here because of recursion :(
-  nixpkgs.overlays = [
-    (self: super: {
-      swaylock = super.swaylock.overrideAttrs (prev: {
-        patches = (prev.patches or [ ]) ++ [ ./linux/patches/swaylock-no_subpixel_antialiasing.patch ];
-      });
-    })
-  ];
-
-  # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
   programs.direnv = {

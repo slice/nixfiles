@@ -8,49 +8,26 @@
 
 {
   imports = [
-    ./sway.nix
     ./cursor.nix
     ./firefox.nix
   ];
 
   config = lib.mkIf (!server && pkgs.stdenv.hostPlatform.isLinux) {
-    home.packages = with pkgs; [
+    home.packages = [
       # desktop applications
-      gimp
-      pinta
-
-      # toolchains, development
-      cargo
-      rustc
-      openssl
-      # pkg-config
-      # gnumake
+      pkgs.gimp
+      pkgs.pinta
 
       # utilities
-      wl-clipboard
-      xdg-utils
-      alsa-utils
-      pavucontrol
-      pulseaudio
-      light
-      slurp
-      grim
-      swayimg
-      wev
-
-      # fonts
-      noto-fonts
-      noto-fonts-cjk-sans
-      noto-fonts-emoji
-      paratype-pt-sans
-      source-serif
-      source-sans
-      source-han-sans
-      source-han-serif
-      source-code-pro
+      pkgs.alsa-utils
+      pkgs.grim
+      pkgs.slurp
+      pkgs.wev
+      pkgs.wl-clipboard
+      pkgs.xdg-utils
     ];
 
-    fonts.fontconfig.enable = true;
-    xdg.configFile."fontconfig/fonts.conf".source = ./fonts.conf;
+    # fonts.fontconfig.enable = true;
+    # xdg.configFile."fontconfig/fonts.conf".source = ./fonts.conf;
   };
 }

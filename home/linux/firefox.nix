@@ -10,6 +10,7 @@
   config = lib.mkIf (!server && pkgs.stdenv.hostPlatform.isLinux) {
     programs.firefox = {
       enable = true;
+      configPath = "${config.xdg.configHome}/mozilla/firefox"; # (`home.stateVersion`)
       profiles.default = {
         search = {
           default = "Google";
@@ -45,16 +46,9 @@
             "DuckDuckGo"
           ];
         };
-        settings =
-          let
-            mouseWheelMultiplier = 30;
-          in
-          {
-            "mousewheel.default.delta_multiplier_x" = mouseWheelMultiplier;
-            "mousewheel.default.delta_multiplier_y" = mouseWheelMultiplier;
-            "mousewheel.default.delta_multiplier_z" = mouseWheelMultiplier;
-            "browser.compactmode.show" = true;
-          };
+        settings = {
+          "browser.compactmode.show" = true;
+        };
       };
     };
   };
