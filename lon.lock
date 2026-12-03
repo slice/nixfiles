@@ -1,0 +1,35 @@
+{
+  "version": "1",
+  "sources": {
+    "home-manager": {
+      "type": "GitHub",
+      "fetchType": "tarball",
+      "owner": "nix-community",
+      "repo": "home-manager",
+      "branch": "master",
+      "revision": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+      "url": "https://github.com/nix-community/home-manager/archive/782454e2b534532bf0dfbd23227cd9c98a7a7f28.tar.gz",
+      "hash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw="
+    },
+    "nixos-unstable": {
+      "type": "GitHub",
+      "fetchType": "tarball",
+      "owner": "nixos",
+      "repo": "nixpkgs",
+      "branch": "nixos-unstable",
+      "revision": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+      "url": "https://github.com/nixos/nixpkgs/archive/c555305170f8bdcc9d420912c04cdf3d6d61d08c.tar.gz",
+      "hash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io="
+    },
+    "nyx": {
+      "type": "GitHub",
+      "fetchType": "tarball",
+      "owner": "chaotic-cx",
+      "repo": "nyx",
+      "branch": "nyxpkgs-unstable",
+      "revision": "744742813aff48b5b91c06b6310c227de5c78b0f",
+      "url": "https://github.com/chaotic-cx/nyx/archive/744742813aff48b5b91c06b6310c227de5c78b0f.tar.gz",
+      "hash": "sha256-hbjWVgzKKx1NmMMwAz6pHNebbACm+96HqHRlSSIKau0="
+    }
+  }
+}
