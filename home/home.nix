@@ -34,6 +34,7 @@ let
       htop
       jo
       jq
+      jujutsu
       mosh
       nix-output-monitor
       nixfmt
@@ -70,14 +71,12 @@ let
       gh
       git-lfs
       grpcurl
-      jujutsu
       just
       keep-sorted
       libimobiledevice
       lua-language-server
       luau-lsp
       ngrok
-      nix-output-monitor
       nixd
       postgres-language-server
       prettier
@@ -86,7 +85,6 @@ let
       python3Packages.black
       shellcheck
       stylua
-      terraform
       tree-sitter
       uv
       vscode-langservers-extracted
