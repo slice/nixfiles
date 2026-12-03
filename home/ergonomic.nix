@@ -12,7 +12,8 @@
     ergonomify =
       repoPath: path:
       let
-        matches = (builtins.match "/nix/store/[\w-]+/(.+)" path);
+        # NOTE(skip): `\w` nor `\\w` seem to work in this regex
+        matches = (builtins.match "/nix/store/[A-Za-z0-9_-]+/(.+)" path);
       in
       if matches == null then
         builtins.trace "ergonomify: using raw path: ${path}" path
