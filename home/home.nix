@@ -64,7 +64,6 @@ let
       bash-language-server
       biome
       bun
-      cocoapods
       coursier
       delta
       flyctl
@@ -91,7 +90,8 @@ let
       watchman
       xcpretty
       yaml-language-server
-    ];
+    ]
+    ++ lib.optional (pkgs.stdenv.hostPlatform.isDarwin) pkgs.cocoapods;
 
     # video/audio
     multimedia = [
